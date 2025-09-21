@@ -1,0 +1,42 @@
+Case Management System - E-commerce Refunds (Spring Boot)
+
+Summary of Design Decisions and Plan:
+
+Product:
+- Clothing (t-shirts).
+
+Business Rules:
+1. Refund requests must be submitted within 30 days of purchase.
+2. No duplicate refund requests for the same order (detailed error if duplicate).
+3. Product must be eligible (not worn, altered, or damaged).
+4. Claim Lifecycle: Pending -> Approved/Rejected
+   - Pending = waiting for manual product condition verification.
+5. Refund amount = full refund only (no partial refunds at this stage).
+6. Detailed error messages should be returned when validations fail.
+
+Domain Model (RefundClaim):
+- Order ID
+- Product ID
+- Refund Amount
+- Claim Date
+- Reason
+- Status (Pending, Approved, Rejected)
+- Customer Name
+- Notes from Customer Support
+
+System Interaction:
+- Phase 1: REST API (for testing and usage)
+- Phase 2: Add UI later
+- Future: Possible integration with order management system
+
+Project Setup (Spring Initializr):
+Dependencies:
+- Spring Web (for REST APIs)
+- Spring Data JPA (for database access)
+- H2 Database (for in-memory testing)
+
+Implementation Plan:
+1. Define Domain Model (RefundClaim entity + ClaimStatus enum).
+2. Create Repository (Spring Data JPA).
+3. Implement Service Layer (apply business rules: 30-day window, duplicate check, eligibility check).
+4. Build Controller (expose endpoints to submit/check refund claims).
